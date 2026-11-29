@@ -33,18 +33,18 @@ namespace LeapsInBounds.Proofs.RectilinearCrossingSmall
 open LeapsInBounds RectilinearCrossing
 
 /-- Twice the signed area of the triangle `p i, p j, p k`. -/
-noncomputable def D {n : ℕ} (p : Fin n → ℝ × ℝ) (i j k : Fin n) : ℝ :=
+@[expose] noncomputable def D {n : ℕ} (p : Fin n → ℝ × ℝ) (i j k : Fin n) : ℝ :=
   ((p j).1 - (p i).1) * ((p k).2 - (p i).2) - ((p k).1 - (p i).1) * ((p j).2 - (p i).2)
 
 /-- The sign of a real number, as a boolean. -/
-noncomputable def sg (x : ℝ) : Bool := decide (0 < x)
+@[expose] noncomputable def sg (x : ℝ) : Bool := decide (0 < x)
 
 /-- Three nonzero terms with sum 0 don't all have the same sign. -/
-def gpClause (t₁ t₂ t₃ : Bool) : Bool := !(t₁ && t₂ && t₃) && !(!t₁ && !t₂ && !t₃)
+@[expose] def gpClause (t₁ t₂ t₃ : Bool) : Bool := !(t₁ && t₂ && t₃) && !(!t₁ && !t₂ && !t₃)
 
 /-- Two pairs of opposite signs: `c, d` on opposite sides of `ab`, and `a, b`
 on opposite sides of `cd`. -/
-def crossCond (u v w z : Bool) : Bool := (u != v) && (w != z)
+@[expose] def crossCond (u v w z : Bool) : Bool := (u != v) && (w != z)
 
 lemma sg_neg {x : ℝ} (hx : x ≠ 0) : sg (-x) = !sg x := by
   unfold sg
