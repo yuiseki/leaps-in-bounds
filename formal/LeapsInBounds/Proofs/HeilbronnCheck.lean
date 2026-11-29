@@ -1,6 +1,7 @@
 module
 
 public import LeapsInBounds.Statements.Heilbronn
+public import LeapsInBounds.Proofs.TripleCheck
 import Mathlib.Tactic
 
 /-!
@@ -32,21 +33,11 @@ public section
 
 namespace LeapsInBounds.Proofs.HeilbronnCheck
 
-open LeapsInBounds Heilbronn
+open LeapsInBounds Heilbronn TripleCheck
 
 /-- Twice the signed area of the integer triangle `a b c`. -/
 @[expose] def idet (a b c : ℤ × ℤ) : ℤ :=
   (b.1 - a.1) * (c.2 - a.2) - (c.1 - a.1) * (b.2 - a.2)
-
-/-- `g b c` for every two entries in list order. -/
-@[expose] def allPairs {α : Type} (g : α → α → Bool) : List α → Bool
-  | [] => true
-  | b :: l => l.all (g b) && allPairs g l
-
-/-- `f a b c` for every three entries in list order. -/
-@[expose] def allTriples {α : Type} (f : α → α → α → Bool) : List α → Bool
-  | [] => true
-  | a :: l => allPairs (f a) l && allTriples f l
 
 /-- The executable check for the unit square. -/
 @[expose] def checkSquare (D : ℕ) (pts : List (ℤ × ℤ)) (num den : ℕ) : Bool :=
@@ -57,32 +48,6 @@ open LeapsInBounds Heilbronn
 @[expose] def checkTriangle (D : ℕ) (pts : List (ℤ × ℤ)) (num den : ℕ) : Bool :=
   0 < D && pts.all (fun p => 0 ≤ p.1 && 0 ≤ p.2 && p.1 + p.2 ≤ D) &&
     allTriples (fun a b c => (num : ℤ) * D ^ 2 ≤ den * |idet a b c|) pts
-
-lemma allPairs_spec {α : Type} (g : α → α → Bool) :
-    ∀ l : List α, allPairs g l = true →
-      ∀ i j (hij : i < j) (hj : j < l.length), g l[i] l[j] = true
-  | [], _ => by intro i j _ hj; simp at hj
-  | b :: l, h => by
-    simp only [allPairs, Bool.and_eq_true, List.all_eq_true] at h
-    intro i j hij hj
-    match i, j with
-    | 0, j + 1 => exact h.1 _ (List.getElem_mem _)
-    | i + 1, j + 1 =>
-      exact allPairs_spec g l h.2 i j (by omega) (by simpa using hj)
-
-lemma allTriples_spec {α : Type} (f : α → α → α → Bool) :
-    ∀ l : List α, allTriples f l = true →
-      ∀ i j k (hij : i < j) (hjk : j < k) (hk : k < l.length),
-        f l[i] l[j] l[k] = true
-  | [], _ => by intro i j k _ _ hk; simp at hk
-  | a :: l, h => by
-    simp only [allTriples, Bool.and_eq_true] at h
-    intro i j k hij hjk hk
-    match i, j, k with
-    | 0, j + 1, k + 1 =>
-      exact allPairs_spec (f a) l h.1 j k (by omega) (by simpa using hk)
-    | i + 1, j + 1, k + 1 =>
-      exact allTriples_spec f l h.2 i j k (by omega) (by omega) (by simpa using hk)
 
 /-- The point of the plane that `(x, y)` over `D` stands for. -/
 noncomputable def toPlane (D : ℕ) (p : ℤ × ℤ) : Plane :=
