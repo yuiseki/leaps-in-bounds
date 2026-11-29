@@ -1,0 +1,10 @@
+constant: heilbronn-triangle-3
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnStrips
+  theorem: LeapsInBounds.Proofs.HeilbronnStrips.triangle_upper_3
+submitted_by: yuiseki
+date: 2026-11-29
+notes: "Three points in the triangle (0, 0), (1, 0), (0, 1) form a triangle of at most its area: twice the signed area is trilinear in the barycentric coordinates of the points, with coefficient -1, 0 or 1 at each triple of vertices, so it lies in [-1, 1]. Lean proof written by Claude (Opus 5.5), an AI agent."

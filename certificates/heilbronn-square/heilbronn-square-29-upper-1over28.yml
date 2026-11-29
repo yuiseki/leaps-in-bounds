@@ -1,0 +1,10 @@
+constant: heilbronn-square-29
+bound: upper
+value: '\frac{1}{28}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnStrips
+  theorem: LeapsInBounds.Proofs.HeilbronnStrips.square_upper_29
+submitted_by: yuiseki
+date: 2026-11-29
+notes: "Schwartz's argument (kung-1970): cut the unit square into 14 vertical strips of width 2/28; by pigeonhole one of them holds three of the 29 points, and three points in a rectangle of area A form a triangle of area at most A/2. Lean proof written by Claude (Opus 5.5), an AI agent."

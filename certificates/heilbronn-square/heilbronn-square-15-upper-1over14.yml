@@ -1,0 +1,10 @@
+constant: heilbronn-square-15
+bound: upper
+value: '\frac{1}{14}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnStrips
+  theorem: LeapsInBounds.Proofs.HeilbronnStrips.square_upper_15
+submitted_by: yuiseki
+date: 2026-11-29
+notes: "Schwartz's argument (kung-1970): cut the unit square into 7 vertical strips of width 2/14; by pigeonhole one of them holds three of the 15 points, and three points in a rectangle of area A form a triangle of area at most A/2. Lean proof written by Claude (Opus 5.5), an AI agent."

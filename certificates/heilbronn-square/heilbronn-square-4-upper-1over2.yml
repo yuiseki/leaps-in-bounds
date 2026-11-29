@@ -1,0 +1,10 @@
+constant: heilbronn-square-4
+bound: upper
+value: '\frac{1}{2}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnStrips
+  theorem: LeapsInBounds.Proofs.HeilbronnStrips.square_upper_4
+submitted_by: yuiseki
+date: 2026-11-29
+notes: "Any three points in the unit square form a triangle of area at most 1/2: ordered by x, twice the area is (x2 - x1)(y3 - y2) - (x3 - x2)(y2 - y1), of absolute value at most x3 - x1 <= 1. Lean proof written by Claude (Opus 5.5), an AI agent."
