@@ -1,0 +1,10 @@
+constant: heilbronn-triangle-27
+bound: upper
+value: '0.04239'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnTriangleStrips
+  theorem: LeapsInBounds.Proofs.HeilbronnTriangleStrips.triangle_upper_27
+submitted_by: yuiseki
+date: 2026-11-29
+notes: "Cut the triangle by 12 horizontal lines into 13 strips; a point of the strip a_k <= y <= a_(k+1) lies in a rectangle of width 1 - a_k and height a_(k+1) - a_k, so three points of one strip form a triangle of at most (1 - a_k)(a_(k+1) - a_k) of the triangle's area, and among 27 > 26 points some strip holds three. The breakpoints were chosen numerically to give every strip about the same bound and are checked exactly by decide. A weak bound (it tends to 1/(n - 1) from above, and Delta(n) <= 1/(n - 2) follows from triangulating the convex hull), recorded because no upper bound is listed for n >= 9. Lean proof written by Claude (Opus 5.5), an AI agent."
