@@ -1,0 +1,10 @@
+constant: rectilinear-crossing-6
+bound: lower
+value: 3
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RectilinearCrossingSmall
+  theorem: LeapsInBounds.Proofs.RectilinearCrossingSmall.lower_6
+submitted_by: yuiseki
+date: 2026-11-29
+notes: "Leaving out each of the six vertices leaves five points with a crossing pair (Klein's theorem, as for K_5), and a crossing pair has four distinct ends, so it is found for at most two of the six left-out vertices: at least 3 crossing pairs. Lean proof written by Claude (Opus 5.5), an AI agent."

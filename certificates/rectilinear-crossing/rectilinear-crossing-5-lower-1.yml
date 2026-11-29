@@ -1,0 +1,10 @@
+constant: rectilinear-crossing-5
+bound: lower
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RectilinearCrossingSmall
+  theorem: LeapsInBounds.Proofs.RectilinearCrossingSmall.lower_5
+submitted_by: yuiseki
+date: 2026-11-29
+notes: "Klein's theorem, reduced to signs: the three-term Grassmann-Plücker identity for five points forbids its three nonzero terms from having one sign, and klein_bool checks by decide, over all 2^10 orientations of the ten triples, that these five conditions force two disjoint pairs whose segments separate each other's ends; an explicit common point then gives a crossing. Lean proof written by Claude (Opus 5.5), an AI agent."
