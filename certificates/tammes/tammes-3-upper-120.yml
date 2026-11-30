@@ -1,0 +1,10 @@
+constant: tammes-3
+bound: upper
+value: 120
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TammesThreeUpper
+  theorem: LeapsInBounds.Proofs.TammesThreeUpper.upper_three
+submitted_by: yuiseki
+date: 2026-11-30
+notes: A Lean proof by contradiction using the nonnegativity of the squared norm of the sum of three unit vectors; found by Codex.
