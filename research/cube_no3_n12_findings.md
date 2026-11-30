@@ -42,6 +42,19 @@ systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400
 
 Two additional one-million-iteration runs found no improvement: seed `2026120202` from the 167-point starting set reached 171; seed `2026120203` from the 175-point starting set stayed at 175. Logs are `cube_no3_n12_ruin_recreate_seed_2026120202.log` and `cube_no3_n12_ruin_recreate_seed_2026120203.log`.
 
+After the novelty audit, I ran three more searches starting from the 175-point witness: ten million iterations with the original 2–30 point ruin range (seed `2026120301`), one million with a 10–80 ruin range (`cube_no3_n12_ruin_recreate_wide.cpp`, seed `2026120302`), and one million with a 10–100 range and acceptance temperature 3.5 (`cube_no3_n12_ruin_recreate_hot.cpp`, seed `2026120303`). All completed with best size 175. The two variant sources are retained so their settings can be reproduced. Their exact invocations are:
+
+```sh
+systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- \
+  research/cube_no3_n12_ruin_recreate 10000000 2026120301 research/cube_no3_n12_best_175.txt
+systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- \
+  bash -lc 'g++ -O3 -std=c++17 -Wall -Wextra -pedantic research/cube_no3_n12_ruin_recreate_wide.cpp -o research/cube_no3_n12_ruin_recreate_wide && research/cube_no3_n12_ruin_recreate_wide 1000000 2026120302 research/cube_no3_n12_best_175.txt'
+systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=400% -- \
+  bash -lc 'g++ -O3 -std=c++17 -Wall -Wextra -pedantic research/cube_no3_n12_ruin_recreate_hot.cpp -o research/cube_no3_n12_ruin_recreate_hot && research/cube_no3_n12_ruin_recreate_hot 1000000 2026120303 research/cube_no3_n12_best_175.txt'
+```
+
+The main 10-million-iteration command reported `SUMMARY iterations=10000000 best=175`; each variant likewise reported `best=175`. These follow-up searches add no mathematical bound and do not support an upper bound or optimality claim. The independent line-key checker was rerun afterward and still reports 15,225 pair-defined lines, maximum occupancy 2; its deliberately corrupted 176-point self-test is rejected with occupancy 3.
+
 The search's greedy insertion tracks forbidden lattice points on each line, with a separate exact all-triples audit before saving a new best. The published verifier independently enumerates triples and tests cross products. The separately written line-key checker uses a third formulation. The published verifier output is:
 
 ```text
@@ -66,6 +79,8 @@ search source:         fd8a1197170fe16739379095140371fd1109eb209b9bb3f517bfea3af
 search log:            2f5ff3bdf9a0a4419138c20268cf3b14d1d37fa0f907250ae0c3f092f9770dc9
 seed 2026120202 log:   cf90e4d0725669984961b9774064a62396a20febb9d3c337d012f4d6cda19a66
 seed 2026120203 log:   4b8c873f27093fd8e88b877b92297b5777923ef934c983b0153e84258f8fb957
+wide search source:    cf5c4386aa108b9f420758499921b43fab4966e26803d19cab5257e0ed7a1ed3
+hot search source:     c489540faf24a47ee1d48495443df34e0a32382e92def2b28962ac5a35fdb0ff
 ```
 
 ## Novelty assessment and limits
