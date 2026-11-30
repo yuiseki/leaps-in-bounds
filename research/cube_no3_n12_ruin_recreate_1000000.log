@@ -1,0 +1,19 @@
+NEW iteration=16 points=168 ruin=26 exact_audit=PASS
+NEW iteration=21 points=169 ruin=21 exact_audit=PASS
+NEW iteration=27 points=170 ruin=9 exact_audit=PASS
+NEW iteration=39 points=171 ruin=16 exact_audit=PASS
+NEW iteration=175 points=172 ruin=28 exact_audit=PASS
+NEW iteration=272 points=174 ruin=15 exact_audit=PASS
+NEW iteration=299 points=175 ruin=13 exact_audit=PASS
+PROGRESS iteration=100000 current=155 best=175
+PROGRESS iteration=200000 current=159 best=175
+PROGRESS iteration=300000 current=159 best=175
+PROGRESS iteration=400000 current=156 best=175
+PROGRESS iteration=500000 current=160 best=175
+PROGRESS iteration=600000 current=154 best=175
+PROGRESS iteration=700000 current=154 best=175
+PROGRESS iteration=800000 current=156 best=175
+PROGRESS iteration=900000 current=156 best=175
+PROGRESS iteration=1000000 current=158 best=175
+SUMMARY iterations=1000000 best=175
+ELAPSED=4:25.12 CPU=99%

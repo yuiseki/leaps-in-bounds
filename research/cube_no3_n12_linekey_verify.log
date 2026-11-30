@@ -1,0 +1,2 @@
+CLEAN: n=12, points=175, pair_lines=15225, maximum_points_on_any_line=2; accepted=True
+CORRUPTED: n=12, points=176, pair_lines=15382, maximum_points_on_any_line=3; rejected=True

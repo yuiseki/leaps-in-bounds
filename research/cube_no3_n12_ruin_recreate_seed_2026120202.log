@@ -1,0 +1,17 @@
+START iterations=1000000 seed=2026120202
+NEW iteration=8 points=168 ruin=20 exact_audit=PASS output=research/cube_no3_n12_best_168_seed_2026120202.txt
+NEW iteration=10 points=169 ruin=8 exact_audit=PASS output=research/cube_no3_n12_best_169_seed_2026120202.txt
+NEW iteration=12 points=170 ruin=23 exact_audit=PASS output=research/cube_no3_n12_best_170_seed_2026120202.txt
+NEW iteration=16 points=171 ruin=4 exact_audit=PASS output=research/cube_no3_n12_best_171_seed_2026120202.txt
+PROGRESS iteration=100000 current=154 best=171
+PROGRESS iteration=200000 current=156 best=171
+PROGRESS iteration=300000 current=154 best=171
+PROGRESS iteration=400000 current=154 best=171
+PROGRESS iteration=500000 current=155 best=171
+PROGRESS iteration=600000 current=161 best=171
+PROGRESS iteration=700000 current=154 best=171
+PROGRESS iteration=800000 current=159 best=171
+PROGRESS iteration=900000 current=153 best=171
+PROGRESS iteration=1000000 current=150 best=171
+SUMMARY iterations=1000000 best=171
+ELAPSED=4:24.64 CPU=99%

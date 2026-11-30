@@ -1,0 +1,14 @@
+START iterations=1000000 seed=2026120203
+START_SET points=175 file=research/cube_no3_n12_best_175.txt
+PROGRESS iteration=100000 current=155 best=175
+PROGRESS iteration=200000 current=156 best=175
+PROGRESS iteration=300000 current=154 best=175
+PROGRESS iteration=400000 current=154 best=175
+PROGRESS iteration=500000 current=161 best=175
+PROGRESS iteration=600000 current=152 best=175
+PROGRESS iteration=700000 current=161 best=175
+PROGRESS iteration=800000 current=153 best=175
+PROGRESS iteration=900000 current=156 best=175
+PROGRESS iteration=1000000 current=158 best=175
+SUMMARY iterations=1000000 best=175
+ELAPSED=4:27.71 CPU=99%
