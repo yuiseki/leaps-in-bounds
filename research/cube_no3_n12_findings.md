@@ -98,3 +98,37 @@ I also inspected the paper's linked working repository, [`iwasborninbali/saturat
 This is a literature search, not a proof that no unpublished, unindexed, or later-posted 175-point witness already exists. The novelty claim should remain provisional until the witness is publicly timestamped and discussion threads outside the repository are checked directly. If confirmed, the mathematical contribution is a new explicit lower-bound witness, independent of formalization; it is not a proof of the exact maximum.
 
 This repository's current Lean development concerns planar no-three-in-line certificates. A 3D cube witness is a different problem and has not been added to the Lean certificate registry. These files are research artifacts and do not assert that the planar project formalizes this 3D result.
+
+### Independent re-audit (2026-12-01)
+
+I re-ran both exact checkers from this worktree under the workspace resource
+scope. The all-triples cross-product checker returned exit code 0 and checked
+all 877,975 unordered triples, finding zero collinear triples. The independently
+written pair-line-key checker also returned exit code 0: 15,225 pair-defined
+lines, maximum occupancy 2. Its corruption test appended a point lying between
+an existing pair and correctly rejected the resulting 176-point set with a
+line occupancy of 3. The candidate SHA-256 remains
+`62918b814aa7e47d21649ad88445a18086efcbe8152ed1ff7d5169e6660cdc40`. Commands,
+timings, results, and hash are saved in
+`cube_no3_n12_independent_reaudit_20261201.log`.
+
+For the novelty comparison, I fetched Zenodo's current record API for DOI
+[10.5281/zenodo.23938075](https://zenodo.org/records/23938075), published
+2026-11-04 as version 1.7. Its metadata says that all values and bounds are
+unchanged from version 1.5; the stated cube results reach `a(11) >= 164` and
+the prime construction `a(p) >= p^2`, with no `a(12)` result. The archived
+`no3_3d_note.tex` in this worktree has the exact MD5 recorded by that Zenodo
+version (`5f7210bd63a65e03a6598631ffdadb02`), so this comparison uses the
+published v1.7 manuscript text, not only its metadata. The arXiv version
+submitted 2026-09-20 likewise states the cube lower bounds through n=11
+[arXiv:2609.25133](https://arxiv.org/abs/2609.25133). MathWorld's page, updated
+2026-11-29, describes the 3D record and examples but lists no n=12 bound
+[MathWorld](https://mathworld.wolfram.com/No-Three-in-a-LineProblem.html).
+
+Thus the located human-published lower bound for `a(12)` remains 164, by
+embedding the published 164-point n=11 witness. The exact 175-point set here
+would improve that by 11. This is strong evidence of a new construction, not a
+proof that no unpublished, unindexed, or very recent independent 175-point
+witness exists. The repository's current `no-three-in-line` certificate family
+models the planar n-by-n problem, so this 3D certificate must not be filed
+under that 2D constant or represented as an existing Lean formalization.

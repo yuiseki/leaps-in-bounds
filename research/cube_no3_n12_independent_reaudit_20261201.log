@@ -1,0 +1,8 @@
+RUN 1: all unordered triples with integer cross products
+  n=12: точек 175, проверено троек 877975, коллинеарных 0  — свидетель ЧИСТ
+elapsed=0.47 exit=0
+RUN 2: canonical primitive direction and line moment
+CLEAN: n=12, points=175, pair_lines=15225, maximum_points_on_any_line=2; accepted=True
+CORRUPTED: n=12, points=176, pair_lines=15382, maximum_points_on_any_line=3; rejected=True
+elapsed=0.09 exit=0
+candidate_sha256=62918b814aa7e47d21649ad88445a18086efcbe8152ed1ff7d5169e6660cdc40
